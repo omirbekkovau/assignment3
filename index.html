@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Astronomy Flexbox + Grid Example</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d0d2b;
+      color: #fff;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #1a1a40;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #ffcc00;
+    }
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 50px auto; 
+      align-items: stretch;
+    }
+    .card {
+      flex: 0 1 380px;
+      max-width: 400px;
+      background: #1a1a40;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .card-content {
+      flex: 1;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #ffcc00;
+    }
+    .card p {
+      flex: 1;
+      margin-bottom: 15px;
+      color: #ccc;
+    }
+    .card button {
+      padding: 10px;
+      border: none;
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .card button:hover {
+      background: #ffd633;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.5);
+    }
+    .grid-container {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: 80px 1fr 60px;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      height: 100vh;
+      margin-top: 40px;
+      background: #f4f4f9;
+      color: #000;
+    }
+    .grid-container header {
+      grid-area: header;
+      background: #1a1a40;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    aside {
+      grid-area: sidebar;
+      background: #2e2e60;
+      color: white;
+      padding: 20px;
+    }
+    main {
+      grid-area: main;
+      background: #fff;
+      color: #000;
+      padding: 20px;
+    }
+    footer {
+      grid-area: footer;
+      background: #1a1a40;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); 
+      grid-gap: 15px; 
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.7);
+      color: #ffcc00;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-item:hover .caption {
+      opacity: 1;
+    }
+    .portfolio {
+      margin-top: 60px;
+      background: #0d0d2b;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #1a1a40;
+    }
+    .portfolio-header .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+    .portfolio-header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .portfolio-header nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .portfolio-header nav a:hover {
+      color: #ffcc00;
+    }
+    .portfolio-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+    .projects {
+      display: grid;
+      gap: 20px;
+    }
+    .sidebar {
+      background: #2e2e60;
+      padding: 20px;
+      border-radius: 8px;
+      color: #fff;
+    }
+    .portfolio .card {
+      background: #1a1a40;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .portfolio .card h3 {
+      color: #ffcc00;
+    }
+    .portfolio .card p {
+      color: #ccc;
+      flex: 1;
+    }
+    .portfolio .card button {
+      padding: 10px;
+      border: none;
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      align-self: flex-start;
+    }
+    .portfolio .card button:hover {
+      background: #ffd633;
+    }
+    .portfolio .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.5);
+    }
+    .portfolio-footer {
+      background: #1a1a40;
+      text-align: center;
+      padding: 15px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AstroWorld</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Planets</a></li>
+        <li><a href="#">Stars</a></li>
+        <li><a href="#">Galaxies</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="card-container">
+    <div class="card">
+      <img src="https://img.freepik.com/premium-photo/black-white-photo-full-moon_662214-415235.jpg?semt=ais_hybrid" alt="Moon">
+      <div class="card-content">
+        <h3>Moon</h3>
+        <p>Earth’s only natural satellite, affecting tides and night skies.</p>
+        <button>Learn More</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://ulysmedia.kz/cache/imagine/1200/uploads/news/2024/11/10/67313302f337e122181953.png" alt="Sun">
+      <div class="card-content">
+        <h3>Sun</h3>
+        <p>A G-type main-sequence star that provides light and energy to our system.</p>
+        <button>Learn More</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Saturn_during_Equinox.jpg/1000px-Saturn_during_Equinox.jpg" alt="Saturn">
+      <div class="card-content">
+        <h3>Saturn</h3>
+        <p>The sixth planet from the Sun, famous for its beautiful rings.</p>
+        <button>Learn More</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid-container">
+    <header>Header</header>
+    <aside>Sidebar</aside>
+    <main>Main Content</main>
+    <footer>Footer</footer>
+  </div>
+  <h1 style="text-align:center; margin-bottom:20px; font-style:italic;">
+  <br>Image Gallery
+</h1>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="https://www.dbta.com/Images/Default.aspx?ImageID=22168" alt="Image 1">
+      <div class="caption">telescope</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/BB1mJ2zY.img?w=1860&h=1200&m=4&q=74" alt="Image 2">
+      <div class="caption">galaxy</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/5CE4/production/_110008732_9a3c0d4b-2d7c-41c4-a4b0-93fec12926d1.jpg" alt="Image 3">
+      <div class="caption">galaxy</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_684a68fd614ba5050296dd21_684a6fba0a4ab554eb2092ac/scale_1200" alt="Image 4">
+      <div class="caption">outer space</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://s.poembook.ru/theme/98/fc/bc/d4b71ce8fdba7501e60e8194c75463c022bd95dd.jpeg" alt="Image 5">
+      <div class="caption">earth</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://static.wikia.nocookie.net/the-insurgency/images/b/bf/1-1565569734.jpg/revision/latest?cb=20190812002855" alt="Image 6">
+      <div class="caption">solar system</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://media.baamboozle.com/uploads/images/676832/1654680016_114813.jpeg" alt="Image 7">
+      <div class="caption">pluton</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.wideopenspaces.com/wp-content/uploads/sites/3/2025/03/Full-Lunar-Eclipse-Will-Make-The-Moon-Look-Blood-Red-.jpg?zoom=3&resize=840%2C560" alt="Image 8">
+      <div class="caption">moon</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://i.pinimg.com/originals/55/b8/f3/55b8f3bb60293a1ee04783c29fb5f9bf.jpg" alt="Image 9">
+      <div class="caption">view</div>
+    </div>
+  </div>
+  <section class="portfolio">
+    <header class="portfolio-header">
+      <div class="logo">MyPortfolio</div>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="portfolio-main">
+      <section class="projects">
+        <div class="card">
+          <h3>Map of the sky by hand</h3>
+          <p>Create a rotating chart map that shows which constellations are currently visible.</p>
+          <button>View More</button>
+        </div>
+        <div class="card">
+          <h3>A mini model of the Solar system</h3>
+          <p>Make a model of the planets and place them on a scale based on their distances from the Sun.</p>
+          <button>View More</button>
+        </div>
+        <div class="card">
+          <h3>Solar Projector</h3>
+          <p>You can safely watch the sunrise and sunset.</p>
+          <button>View More</button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <h3>About Me</h3>
+        <p>Hello! I am a student of AITU. I really like astronomy
+      </aside>
+    </main>
+    <footer class="portfolio-footer">
+      © 2025 MyPortfolio. Made by Ulpan.
+    </footer>
+  </section>
+</body>
+</html>
